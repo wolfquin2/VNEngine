@@ -1,6 +1,6 @@
 CC = clang
-CFLAGS =
-LDFLAGS =
+CFLAGS = -DFREEGLUT_STATIC
+LDFLAGS = -lglfw -lglut -L/usr/lib64 -lGLEW -lGL -lX11 -lGLU
 LIBS =
 
 
@@ -8,4 +8,4 @@ all: libVNGL libVNWindow
 
 
 libVNWindow:
-	$(CC) $(LDFLAGS) main.c window.h window.c 
+	$(CC) $(LDFLAGS) $(CFLAGS) main.c window.h window.c 
