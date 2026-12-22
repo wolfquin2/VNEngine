@@ -1,9 +1,10 @@
 #include "window.h"
 #include <GLFW/glfw3.h>
 #include <stdio.h>
-static windowProperties * currentWindowProperties = {0};
 
-int initiWindowGLFW() {
+
+
+int initWindow( windowProperties * property) {
 
 
   if (glfwInit() != GLFW_TRUE) {
@@ -14,10 +15,10 @@ int initiWindowGLFW() {
   }
 
 
-  currentWindowProperties->windowHeight = 600;
-  currentWindowProperties->windowWidth = 800;
-  currentWindowProperties->windowName = "Default";
-  GLFWwindow *window = glfwCreateWindow(currentWindowProperties->windowWidth, currentWindowProperties->windowHeight, currentWindowProperties->windowName,NULL, NULL);
+  property->windowHeight = 600;
+  property->windowWidth = 800;
+  property->windowName = "Default";
+  GLFWwindow *window = glfwCreateWindow(property->windowWidth, property->windowHeight,property->windowName,NULL, NULL);
 
   glfwMakeContextCurrent(window);
 
@@ -28,7 +29,7 @@ int initiWindowGLFW() {
   }
   
 
-  glViewport(0,0, currentWindowProperties->windowWidth, currentWindowProperties->windowHeight);
+  glViewport(0,0, property->windowWidth, property->windowHeight);
 
   glfwTerminate();
   return 0;

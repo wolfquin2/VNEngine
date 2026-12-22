@@ -16,7 +16,7 @@ typedef struct {
 } windowProperties;
 
 
- int initiWindowGLFW();
+int initWindow(windowProperties* property);
 
 
 
