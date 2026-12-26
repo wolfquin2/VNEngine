@@ -6,7 +6,6 @@
 
 int initWindow( windowProperties * property) {
 
-
   if (glfwInit() != GLFW_TRUE) {
 
     perror("GLFW INIT FAILED!\n");

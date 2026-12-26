@@ -1,0 +1,48 @@
+#ifndef FILEIO_H
+#define FILEIO_H
+
+
+
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+
+#define FILE_MAX 2048
+/* only insert paths relative to executabloe*/
+
+
+int isValidPath(char *relativePath);
+
+// returns empty string if path is not valid.
+
+char *fileRead(const char *relativePath) {
+
+
+  char c;
+  char *content = malloc(sizeof(char) * FILE_MAX);
+  if (!isValidPath) {
+    printf("Not a valid path for %s", relativePath);
+    return " ";
+  }
+
+  FILE * fptr = fopen(relativePath, "r");
+
+  while ((c = fgetc(fptr) != EOF)) {
+    *content = c;
+    content++;
+
+      
+    }
+
+    fclose(fptr);
+    return content;
+
+  
+
+}
+
+
+
+#endif

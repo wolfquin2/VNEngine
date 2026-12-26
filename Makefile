@@ -1,7 +1,6 @@
 CC = clang
-CFLAGS = -DFREEGLUT_STATIC -I/usr/local/include
-LDFLAGS = -lglfw -L/usr/local/lib -lGLEW -lGL -lX11 -lGLU -lOpenGL
-
+CFLAGS = -L/usr/local/lib 
+LDFLAGS = -I/usr/local/include -lglfw  -lGLEW -lGL -lX11 -lGLU
 LIBS =
 
 
@@ -9,4 +8,4 @@ all:  libVNWindow
 
 
 libVNWindow:
-	$(CC) $(LDFLAGS) $(CFLAGS) -g main.c window.h window.c 
+	$(CC) $(LDFLAGS) $(CFLAGS) main.c window.h window.c fileio.h gameloop.h fileio.c
